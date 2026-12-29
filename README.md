@@ -66,4 +66,4 @@ Copy `.env.example` to `.env` if you need custom ports or database credentials:
 - `API_URL`: Backend API URL to proxy (default: `http://localhost:8080`)
 - `WARGO_ADMIN_PASSWORD`: Custom backstage passphrase (default: `vibrantstudio2026`)
 - `DATABASE_URL`: PostgreSQL connection string (optional; defaults gracefully to in-memory store)
-
+db pass :@gupta93UB*
