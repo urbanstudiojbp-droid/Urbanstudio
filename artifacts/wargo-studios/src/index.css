@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+  --radius: 1rem;
+}
+
+:root {
+  --cream: #fff8f0;
+  --coral: #ff4d6d;
+  --teal: #00a991;
+  --sunshine: #ffd166;
+  --purple: #7b2cbf;
+  --ink: #43215f;
+  --background: 32 100% 97%;
+  --foreground: 274 49% 25%;
+  --border: 274 30% 64%;
+  --input: 274 30% 64%;
+  --ring: 335 100% 65%;
+  --card: 32 100% 97%;
+  --card-foreground: 274 49% 25%;
+  --primary: 335 100% 65%;
+  --primary-foreground: 32 100% 97%;
+  --secondary: 167 100% 38%;
+  --muted: 44 100% 71%;
+  --muted-foreground: 274 30% 38%;
+  --app-font-sans: 'Space Grotesk', sans-serif;
+  --app-font-display: 'Bricolage Grotesque', sans-serif;
+  --app-font-mono: 'Inter', sans-serif;
+}
+.dark {
+  --background: 32 100% 97%; --foreground: 274 49% 25%; --border: 274 30% 64%;
+  --input: 274 30% 64%; --ring: 335 100% 65%; --card: 32 100% 97%;
+  --card-foreground: 274 49% 25%; --primary: 335 100% 65%;
+  --primary-foreground: 32 100% 97%; --secondary: 167 100% 38%;
+  --muted: 44 100% 71%; --muted-foreground: 274 30% 38%;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--app-font-sans); -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--sunshine); color: var(--ink); }
+#root { min-height: 100dvh; }

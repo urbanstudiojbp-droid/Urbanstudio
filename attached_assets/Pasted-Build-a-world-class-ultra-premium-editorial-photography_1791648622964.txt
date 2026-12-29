@@ -1,0 +1,157 @@
+Build a world-class, ultra-premium editorial photography studio website named "WARGOStudios" (or client-configurable studio name). The website must feel like a luxury art magazine (Cereal, Kinfolk, Vogue) combined with a high-end photography studio in Paris and SoHo New York. It must avoid generic "AI-slop" or template designs, using pure monochrome typography, mechanical camera sound effects, full-width editorial layout, interactive booking system, and patron reviews.
+
+---
+
+### 1. TECH STACK & ARCHITECTURE
+- Framework: React 19 + TypeScript + Vite.
+- Styling: Tailwind CSS v4 with custom font pairing:
+  - Sans: Bold geometric sans-serif (Inter / Plus Jakarta Sans) for high-impact typography.
+  - Serif: High-contrast luxury editorial italic serif (Playfair Display / Instrument Serif) for artistic accent words.
+  - Mono: Clean tabular font (JetBrains Mono / Space Mono) for camera EXIF data and micro-labels.
+- Animations: Motion (Framer Motion) for smooth editorial transitions and lightbox effects.
+- Icons: Lucide React (minimal line icons).
+- Audio Engine: Web Audio API synthesized mechanical focal-plane camera shutter clicks and focus beeps (no external audio files needed).
+- Persistence: Browser `localStorage` for dynamic bookings, custom portfolio items, and patron reviews.
+- Security: In-app XSS sanitization on all user inputs.
+
+---
+
+### 2. DESIGN PHILOSOPHY & COLOR SYSTEM
+- Backgrounds: 
+  - Primary: Pure White `#FFFFFF`
+  - Secondary / Editorial Warmth: Warm Off-White / Fine-Art Paper `#FAF9F6` and `#F4F3F0`
+- Typography & Accents:
+  - Deep Black: `#0A0A0A` / `#171717`
+  - Faded Black / Muted: `#525252` and `#737373`
+  - Hairline Borders: `#E5E7EB` / `rgba(0,0,0,0.08)`
+- Anti-Slop Rules:
+  - No generic blue/purple gradients, no neon buttons, no generic round bubbly pills.
+  - Generous whitespace, refined micro-borders, elegant pill tags with monospace tracking.
+  - Headline formula: Bold uppercase sans words paired with italic serif words (e.g., "WE DON'T CAPTURE POSES. WE IMMORTALIZE PRESENCE.").
+
+---
+
+### 3. LAYOUT & VIEWPORT PRESENCE
+- Layout Width: Ultra-wide container `max-w-[1720px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16` across all sections so that 1080p, 1440p, and 4K displays do not have excessive empty side borders.
+- Responsive Behavior: Seamless responsive grid adapting from 1 column on mobile to 2, 3, and 4 columns on desktop/wide screens.
+
+---
+
+### 4. CORE SECTIONS & FEATURES (A TO Z)
+
+#### A. Global Navigation Bar (`Navbar.tsx`)
+- Floating sticky bar with blur backdrop (`backdrop-blur-md bg-white/85`).
+- Minimalist logo mark (custom aperture shutter vector) with bold brand name "WARGO" + superscript "STUDIOS".
+- Navigation links: "Gallery", "About", "Reviews", "Process", "Investment", "Contact".
+- Audio Shutter Sound Toggle (Camera click icon with active indicator to mute/unmute audio effects).
+- Backstage / Admin Studio Access button.
+- Primary CTA button: "Book Session".
+- Mobile slide-down drawer with smooth toggle and sound feedback.
+
+#### B. Mechanical Audio FX System (`audio.ts`)
+- Synthesizes realistic 2-stage camera shutter sound using Web Audio API:
+  - Stage 1: Mirror-up actuation click.
+  - Stage 2: Mechanical focal-plane curtain close sound.
+- Subtle autofocus confirmation beep.
+- Mute/Unmute state persisted across sessions.
+
+#### C. Editorial Split Hero Section (`Hero.tsx`)
+- Left Column:
+  - Monospace category badge: `NEW YORK & PARIS · WORLDWIDE DISPATCH`.
+  - Punchy typography: "LIGHT. SHADOW. HUMANITY." with serif italic "We don't capture poses. We immortalize presence."
+  - Two CTAs: Primary "Explore Gallery" and Secondary "Book Consultation".
+- Right Column:
+  - Interactive Hasselblad-style Viewfinder mockup with corner crop brackets, live light pulse indicator ("LIVE 5600K"), and overlay EXIF metadata (`f/1.4 · 1/500s · ISO 100 · 50mm`).
+  - High-resolution editorial portrait image with smooth hover zoom.
+- Floating Stats Strip:
+  - 12+ Years Studio Craft
+  - 450+ Editorial Sessions
+  - 98.4% Patron Delight
+  - 14 Global Photography Awards
+
+#### D. Curated Portfolio & Cinema Reels Gallery (`StudioTour.tsx`)
+- Filter Pills: `ALL`, `PORTRAITS`, `EDITORIAL`, `PRE-WEDDING`, `COMMERCIAL`, `CINEMA REELS`.
+- 4-Column Responsive Grid (`xl:grid-cols-4 2xl:grid-cols-4`) to utilize widescreen space.
+- Item Cards:
+  - High-res images and video loop previews for Cinema Reels.
+  - Hover zoom and darkening overlay with camera aperture icon.
+  - Badges: Aspect ratio, discipline tag, and video play duration.
+- Interactive Fullscreen Lightbox:
+  - High-res photo/video display.
+  - Technical metadata drawer: Camera body (e.g. Hasselblad X2D 100C / Leica M11), Lens (`50mm f/1.2`), Shutter speed, Aperture, ISO, Lighting setup notes.
+  - Direct "Inquire About This Style" button linking to the booking form with pre-selected genre.
+
+#### E. About the Photographer / Studio Master (`AboutPhotographer.tsx`)
+- Asymmetric 2-column layout:
+  - Left: Black & white candid studio portrait of the lead photographer with a floating contrast card ("Natural Light Specialist · Medium Format Master").
+  - Right: Studio manifesto on authentic connection, artistic direction, and why film-like textures endure.
+  - Signature gear highlight: Medium Format Digital, Cine Primes, Broncolor Studio Lighting.
+  - Direct CTA: "Read Studio Philosophy & Book".
+
+#### F. Patron Perspectives / Reviews Section (`Testimonials.tsx`)
+- Filter Pills: `ALL`, `PORTRAITS`, `PRE-WEDDING`, `PRODUCT`, `CORPORATE`.
+- Testimonial Cards:
+  - 5-Star rating in dark minimalist black.
+  - Watermarked quote glyph in soft neutral tone.
+  - High-resolution client avatar, name, client title/occasion (e.g., "Bridal Patron", "Tech Founder", "Creative Director").
+  - Discipline pill tag.
+- Compact "Write a Review" (+ Leave a Review) Feature:
+  - Clean "+ Write a Review" button in the filter header.
+  - Elegant modal popup dialog:
+    - Interactive 5-star rating picker with hover and click feedback.
+    - Name and Role/Occasion input.
+    - Discipline tag selector (`PORTRAITS`, `WEDDING`, `PRODUCT`, `CORPORATE`).
+    - Review textarea with character limits and validation.
+    - Instant camera shutter audio on submit.
+    - Instant live addition to the grid + persistent save in `localStorage`.
+    - Friendly success toast feedback banner.
+
+#### G. 4-Step Client Journey / Process (`Process.tsx`)
+- Numbered editorial roadmap:
+  - `01. CREATIVE DISCOVERY`: Moodboard, creative brief, and styling discussion.
+  - `02. WARDROBE & MOOD`: Silhouette selection and lighting palette curation.
+  - `03. THE SESSION`: Guided, unforced editorial shooting in studio or on-location.
+  - `04. MASTER RETOUCHING & DELIVERY`: Hand-graded fine-art retouching and private archival gallery delivery.
+
+#### H. Investment & Transparent Pricing (`PricingSection.tsx`)
+- 3 Clear tiers:
+  1. *Editorial Portrait Session* (Individuals, Artists, Execs — 90 Mins, 12 Retouched Masters).
+  2. *Pre-Wedding & Couple's Legacy* (Half-day narrative session, 25 Hand-graded Masters, Fine-art linen print box).
+  3. *Brand & Commercial Campaign* (Full-day commercial shoot, commercial buyout license, 4K cinema reel).
+- Each card includes deliverables checklist, price breakdown, and "Book This Tier" button that pre-selects the package in the booking wizard.
+
+#### I. Comprehensive Interactive Booking System (`BookingSection.tsx`)
+- Multi-step interactive booking engine:
+  - Step 1: Session Discipline (Portraits, Pre-Wedding, Commercial, Studio Rental).
+  - Step 2: Date & Slot Picker (Morning Golden Hour, Afternoon Studio, Sunset Natural Light).
+  - Step 3: Curated Add-ons (Archival Fine-Art Print Box, Express 48-Hour Delivery, Professional Wardrobe Stylist, 4K Cinema Reel Video).
+  - Step 4: Patron Details (Full Name, Email, Phone, Artistic Vision & Notes).
+  - Dynamic Real-Time Cost Summary showing base tier + selected add-ons.
+  - Booking submission creates unique reservation ID (e.g. `WARGO-9842`), stores in `localStorage`, and displays a confirmation voucher with printable/downloadable summary.
+
+#### J. Clarity & FAQ Section (`FAQ.tsx`)
+- Clean accordion answering common patron questions:
+  - Turnaround time for digital masters (standard 7 business days / express available).
+  - Studio locations & travel policy (Manhattan SoHo studio, Paris 3rd Arrondissement, worldwide dispatch).
+  - Wardrobe & styling guidance.
+  - RAW files policy (hand-curated developed masters only).
+
+#### K. Backstage Admin Portal (`AdminModal.tsx`)
+- Password-protected studio management modal:
+  - Overview dashboard: Total reservations, estimated pipeline revenue, active client roster.
+  - Filter and manage all customer bookings with status toggles (Confirmed, Completed, Pending).
+  - Add new portfolio pieces (Upload image URL, set title, camera EXIF, tag).
+  - Export bookings list to JSON/CSV.
+
+#### L. Studio Footer (`Footer.tsx`)
+- Atelier coordinates: Studio 402, Mercer St, SoHo NY & Rue de Turenne, Paris.
+- Studio hours, newsletter capture for limited private booking drops, direct email and WhatsApp concierge links.
+- Architectural copyright and craftsmanship credits.
+
+---
+
+### 5. ACCESSIBILITY, CODE QUALITY & REFINEMENT
+- Strict TypeScript types for all items (`GalleryItem`, `Testimonial`, `Booking`, `PricingTier`).
+- Semantic HTML tags (`<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`).
+- No broken image links (using curated high-resolution Unsplash photography assets with fallback placeholders).
+- Zero console warnings or lint errors.

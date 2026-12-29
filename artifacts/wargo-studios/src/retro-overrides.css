@@ -1,0 +1,261 @@
+.site-nav {
+  background: rgba(255, 248, 240, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.nav-list .nav-cta {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--purple);
+}
+
+.nav-list .nav-cta:hover {
+  background: #00ad96;
+  box-shadow: 1px 1px 0 var(--purple);
+}
+
+.hero-sticker {
+  background: var(--teal);
+  color: var(--purple);
+}
+
+.hero-tag {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--purple);
+  text-align: center;
+  line-height: 1.05;
+  box-shadow: 4px 4px 0 var(--purple);
+}
+
+.hero-tag strong {
+  font: 800 16px/1 var(--app-font-display);
+}
+
+.stats-strip .stat-purple strong {
+  color: var(--purple);
+}
+
+.stats-strip .stat-teal strong {
+  color: var(--teal);
+}
+
+.stats-strip .stat-sun strong {
+  color: #e19b16;
+}
+
+.about-art {
+  min-height: 525px;
+  isolation: isolate;
+}
+
+.about-art .about-photo-primary {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 480px;
+  margin-left: 7%;
+  border-radius: 50% 50% 12px 12px;
+  box-shadow: 10px 10px 0 var(--teal);
+}
+
+.about-art .about-photo-secondary {
+  position: absolute;
+  z-index: 3;
+  right: -3%;
+  bottom: 36px;
+  width: 41%;
+  height: 230px;
+  border-radius: 48% 48% 12px 12px;
+  box-shadow: 7px 7px 0 var(--sun);
+  transform: rotate(5deg);
+}
+
+.about-art .about-photo-tertiary {
+  position: absolute;
+  z-index: 2;
+  top: 31px;
+  left: -4%;
+  width: 30%;
+  height: 185px;
+  border-radius: 50%;
+  box-shadow: 7px 7px 0 var(--coral);
+  transform: rotate(-7deg);
+}
+
+.about-art .art-doodle {
+  z-index: 4;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  font: 800 24px var(--app-font-display);
+}
+
+.about-art .about-photo-label {
+  z-index: 5;
+  max-width: 245px;
+  padding: 9px 13px;
+  border: 2px solid var(--purple);
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.service-choice-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.service-choice-field legend {
+  margin-bottom: 8px;
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.service-choice-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.form-grid label.service-option {
+  position: relative;
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 2px solid #d7bfe7;
+  border-radius: 11px;
+  background: var(--cream);
+  color: var(--purple);
+  cursor: pointer;
+  font-size: 10px;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.form-grid label.service-option:hover {
+  transform: translateY(-2px);
+}
+
+.form-grid label.service-option.selected {
+  border-color: var(--teal);
+  background: #e1faf4;
+}
+
+.service-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.service-option:focus-within {
+  outline: 3px solid rgba(255, 77, 109, 0.28);
+  outline-offset: 2px;
+}
+
+.service-checkbox {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  border: 2px solid var(--purple);
+  border-radius: 5px;
+  background: var(--cream);
+  color: #fff;
+}
+
+.service-checkbox svg {
+  opacity: 0;
+}
+
+.service-option.selected .service-checkbox {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+
+.service-option.selected .service-checkbox svg {
+  opacity: 1;
+}
+
+.footer-links a:nth-of-type(2) svg {
+  color: var(--coral);
+}
+
+.footer-links a:nth-of-type(3) svg {
+  color: var(--sun);
+}
+
+.footer-links a:nth-of-type(4) svg {
+  color: var(--teal);
+}
+
+@media (max-width: 760px) {
+  .hero-tag {
+    width: 94px;
+    height: 94px;
+    left: 25px;
+    bottom: 38px;
+  }
+
+  .hero-tag strong {
+    font-size: 14px;
+  }
+
+  .about-art {
+    min-height: 465px;
+  }
+
+  .about-art .about-photo-primary {
+    height: 410px;
+  }
+
+  .about-art .about-photo-secondary {
+    height: 190px;
+  }
+
+  .about-art .about-photo-tertiary {
+    height: 150px;
+  }
+
+  .service-choice-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo {
+    animation: none;
+  }
+
+  .nav-cta,
+  .category-chip,
+  .portfolio-image img,
+  .service-line,
+  .service-option {
+    transition: none;
+  }
+}

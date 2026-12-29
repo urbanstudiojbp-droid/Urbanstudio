@@ -1,0 +1,1 @@
+- [Dependency audit remediation](dependency-audit-remediation.md) — keep transitive security overrides narrowly version-scoped and preserve workspace supply-chain policy.

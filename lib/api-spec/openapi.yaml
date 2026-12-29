@@ -1,0 +1,472 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: WARGO backstage authentication
+  - name: gallery
+    description: Public portfolio and protected studio gallery management
+  - name: bookings
+    description: Wedding inquiries and studio booking management
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /auth/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Sign in to WARGO backstage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Password not accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many attempts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Admin authentication is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/session:
+    get:
+      operationId: getAdminSession
+      tags: [auth]
+      summary: Check whether the current browser has an admin session
+      responses:
+        "200":
+          description: Session state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+  /auth/logout:
+    post:
+      operationId: adminLogout
+      tags: [auth]
+      summary: Sign out of WARGO backstage
+      security:
+        - adminCookie: []
+      responses:
+        "204":
+          description: Signed out
+  /gallery:
+    get:
+      operationId: listGallery
+      tags: [gallery]
+      summary: List published portfolio work
+      responses:
+        "200":
+          description: Published portfolio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryItem"
+    post:
+      operationId: createGalleryItem
+      tags: [gallery]
+      summary: Publish a portfolio item
+      security:
+        - adminCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryItemInput"
+      responses:
+        "201":
+          description: Published portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+        "400":
+          description: Invalid portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Admin session required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /gallery/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      operationId: updateGalleryItem
+      tags: [gallery]
+      summary: Update a portfolio item
+      security:
+        - adminCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryItemUpdate"
+      responses:
+        "200":
+          description: Updated portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+        "400":
+          description: Invalid portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Admin session required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Portfolio item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteGalleryItem
+      tags: [gallery]
+      summary: Remove a portfolio item
+      security:
+        - adminCookie: []
+      responses:
+        "204":
+          description: Portfolio item removed
+        "401":
+          description: Admin session required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Portfolio item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /bookings:
+    get:
+      operationId: listWeddingBookings
+      tags: [bookings]
+      summary: List wedding inquiries for backstage
+      security:
+        - adminCookie: []
+      responses:
+        "200":
+          description: Wedding inquiries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeddingBooking"
+        "401":
+          description: Admin session required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createWeddingBooking
+      tags: [bookings]
+      summary: Submit a wedding inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeddingBookingInput"
+      responses:
+        "201":
+          description: Inquiry received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingBooking"
+        "400":
+          description: Invalid inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /bookings/{id}/status:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      operationId: updateWeddingBookingStatus
+      tags: [bookings]
+      summary: Update the status of a wedding inquiry
+      security:
+        - adminCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeddingBookingStatusInput"
+      responses:
+        "200":
+          description: Updated wedding inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingBooking"
+        "400":
+          description: Invalid status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Admin session required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Wedding inquiry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  securitySchemes:
+    adminCookie:
+      type: apiKey
+      in: cookie
+      name: wargo_admin
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    AdminLoginInput:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+          minLength: 1
+          maxLength: 512
+    AdminSession:
+      type: object
+      required: [authenticated]
+      properties:
+        authenticated:
+          type: boolean
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    GalleryItem:
+      type: object
+      required: [id, title, category, format, mediaUrl, cameraBody, description, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        category:
+          type: string
+          enum: [Portraits, Weddings, Products, Corporate]
+        format:
+          type: string
+          enum: [Still Photograph, Cinema Motion Reel]
+        mediaUrl:
+          type: string
+          format: uri
+        cameraBody:
+          type: ["string", "null"]
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    GalleryItemInput:
+      type: object
+      required: [title, category, format, mediaUrl, description]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          type: string
+          enum: [Portraits, Weddings, Products, Corporate]
+        format:
+          type: string
+          enum: [Still Photograph, Cinema Motion Reel]
+        mediaUrl:
+          type: string
+          format: uri
+          maxLength: 2048
+        cameraBody:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 1200
+    GalleryItemUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          type: string
+          enum: [Portraits, Weddings, Products, Corporate]
+        format:
+          type: string
+          enum: [Still Photograph, Cinema Motion Reel]
+        mediaUrl:
+          type: string
+          format: uri
+          maxLength: 2048
+        cameraBody:
+          type: ["string", "null"]
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 1200
+    WeddingBooking:
+      type: object
+      required: [id, name, email, phone, guestCount, eventDetails, location, eventDate, service, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        guestCount:
+          type: integer
+        eventDetails:
+          type: string
+        location:
+          type: string
+        eventDate:
+          type: string
+          format: date
+        service:
+          type: string
+          enum: [Photography, Films, Both Photography and Films]
+        status:
+          type: string
+          enum: [Pending, Contacted, Confirmed, Completed]
+        createdAt:
+          type: string
+          format: date-time
+    WeddingBookingInput:
+      type: object
+      required: [name, email, phone, guestCount, eventDetails, location, eventDate, service]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 320
+        phone:
+          type: string
+          minLength: 6
+          maxLength: 40
+        guestCount:
+          type: integer
+          minimum: 1
+          maximum: 10000
+        eventDetails:
+          type: string
+          minLength: 15
+          maxLength: 3000
+        location:
+          type: string
+          minLength: 2
+          maxLength: 300
+        eventDate:
+          type: string
+          format: date
+        service:
+          type: string
+          enum: [Photography, Films, Both Photography and Films]
+    WeddingBookingStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [Pending, Contacted, Confirmed, Completed]
+

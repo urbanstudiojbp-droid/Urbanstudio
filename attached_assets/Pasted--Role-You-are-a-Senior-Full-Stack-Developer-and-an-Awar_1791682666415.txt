@@ -1,0 +1,70 @@
+
+
+**Role:** You are a Senior Full-Stack Developer and an Award-Winning Creative Director. Your task is to build a complete, modern, highly vibrant Photo Studio website from scratch, using a **"Retro-Pop Editorial"** design style. It must include a secure, password-protected backend admin panel.
+
+**Project Name:** [Your Studio Name] (e.g., Vibrant Lens Studio)
+
+**1. DESIGN SYSTEM & COLOUR PALETTE (STRICTLY NO BLACK & WHITE THEME):**
+- **Theme:** Retro-Pop Editorial. High-contrast, energetic, playful, and premium.
+- **Background:** Soft Cream/Off-white `#FFF8F0` (Avoid pure white).
+- **Primary Colors:** Coral Pink `#FF4D6D`, Teal `#00C2A8`, Sunshine Yellow `#FFD166`, Deep Purple `#7B2CBF`.
+- **Typography:** 'Bricolage Grotesque' or 'Space Grotesk' for bold headings, paired with 'Inter' for clean body text.
+- **UI Style:** Use bold 2px solid borders (Teal or Dark Purple) instead of soft shadows. Asymmetrical layouts, overlapping circular shapes, and pill-shaped gradient buttons (`linear-gradient(135deg, #FF4D6D, #FFD166)`). 
+- **Images:** Gallery images should have a "Colour Pop" hover effect (transition from grayscale to full vibrant colour + slight scale).
+
+**2. PUBLIC FRONTEND (COLOURFUL & MODERN):**
+- **Navbar:** Transparent/cream background. Bold, colourful logo. "Book Session" button with a solid Teal background and white text.
+- **Hero Section (Sliding Carousel):** 
+  - Replace a static image with a **continuous auto-sliding carousel**. 
+  - Add 10 to 15 placeholder images. The slider must have an infinite loop, smooth fade transition, and auto-play.
+  - Keep an organic/rounded mask shape for the slider. 
+  - Add floating colourful badges like "FEEL EVERYTHING" (Teal circle) and "made of the moment" (Yellow circle) overlapping the sliding images.
+  - Headline: "Good light. Real life. All the color." (Make "All the color" in Coral Pink or Deep Purple).
+- **Stats Section:** Numbers (12+, 450+, 98.4%, 14) in bold Vibrant Purple or Coral Pink with thick borders.
+- **About Section:** Split-screen layout. Text on one side, a collage of 2-3 overlapping colourful images on the other side. Headline: "We don't just take photos, we bottle feelings." (Make "bottle feelings" in Coral Pink). Add a playful "Our Philosophy" tag with a Teal background.
+- **Portfolio/Gallery:** Masonry or creative grid layout. Categories filter (Portraits, Weddings, Products, Corporate).
+- **Booking & Contact Section (Vibrant Design):** 
+  - Replicate the structure of a traditional wedding photography booking form, but DO NOT copy any black-and-white styling. Make it a beautiful, colourful UI.
+  - **Form Fields:** Name (Required), Email (Required), Phone (Required), Estimated Guest Count (Required), "Tell us more about your wedding - event flow, venues" (Required - Textarea), Location of the wedding (Required), Event Dates (Required), What services are you looking for? (Checkboxes: Photography, Films, Both Photography and Films).
+  - **Styling Rules:** Place the form inside a large cream card with a thick Teal border. Input fields must have light borders that turn **Coral Pink** when focused. The "Required" asterisk must be **Coral Pink**. Custom styled checkboxes: When checked, they should turn **Deep Purple**. The "Submit" button should be a large, pill-shaped, gradient button (Coral to Yellow) with a hover scale effect.
+- **Footer:** Deep Purple `#7B2CBF` background with colourful social icons and links.
+
+**3. SECURE ADMIN PANEL (PASSWORD PROTECTED BACKEND):**
+- **Authentication:** Create a dedicated `/admin` route. Show a beautiful, colourful split-screen login page. Password must be verified by the backend (store password in `.env` file, use JWT or secure HTTP-only cookies for session management). Do NOT hardcode the password in the frontend.
+- **Admin Dashboard (Full-Page, Not a Modal):** 
+  - Create a vibrant dashboard with a colourful sidebar (e.g., Deep Purple background with Coral active states).
+  - **Overview:** Show stats like "Total Photos", "Recent Uploads" with colourful charts/cards.
+  - **Media Management (Upload Section):** A vibrant, card-based form.
+    - Fields: Media Format Type (Still Photograph, Cinema Motion Reel), Select Category (Portraits, Weddings, Products, Corporate), Media Title, Media Source (Toggle between URL and Local File Upload), Camera Body (Optional), Description/Mood.
+    - The "Publish Photo" button should be a large, colourful gradient button.
+  - **Gallery Management:** A table or grid view of all uploaded photos with colourful "Edit" and "Delete" action buttons.
+  - **Logout:** A clear, colourful logout button in the sidebar.
+
+**4. BACKEND & DATABASE ARCHITECTURE:**
+- **Tech Stack:** Node.js/Express + MongoDB (or Supabase/Firebase).
+- **API Endpoints:**
+  - `POST /api/auth/login`: Validates password and returns JWT/Token.
+  - `GET /api/gallery`: Public endpoint to fetch all photos.
+  - `POST /api/gallery` (Protected): Handles image upload (Multer/Cloudinary or saves URL) and saves data.
+  - `DELETE /api/gallery/:id` (Protected): Deletes a photo.
+- **Database Schema for Photos:** `{ id, title, category, format, mediaUrl, cameraBody, description, createdAt }`
+
+**5. AI IMAGE GENERATION PROMPTS (For Placeholders):**
+- **For Hero Slider (10-15 images):** Provide me with a list of 10-15 AI image prompts for diverse, colourful photoshoots (e.g., "Vibrant Indian wedding, colourful decor, candid laugh", "Playful studio portrait, teal background, neon lights", "Corporate headshot, colourful gradient background").
+- **For About Section:** "Behind the scenes of a colourful photo studio, photographers laughing, colourful lights, film equipment, candid, vibrant."
+
+**6. INSTRUCTIONS FOR THE AI BUILDER:**
+- Generate the complete codebase (Frontend + Backend).
+- Ensure the UI is fully responsive (Mobile, Tablet, Desktop).
+- The public website and the admin panel must have a consistent, vibrant colour theme.
+- Use `swiper.js` or `react-slick` for the hero slider. Ensure it is highly performant.
+- Implement proper form validation and error handling.
+
+---
+
+### 💡 Is Naye "Retro-Pop Editorial" Style Ke Fayde:
+1. **Ekdum Alag Look:** Yeh pehle wale "soft pastel" ya "black & white" se bilkul different hoga. Bold borders aur overlapping elements website ko ek premium magazine jaisi feel denge.
+2. **Sab Kuch Combined:** Hero slider se lekar Admin panel tak, aur Booking form se lekar Database schema tak, sab is ek prompt me hai.
+3. **Backend 100% Secure:** Password `.env` me store hoga aur JWT token se secure hoga.
+4. **Client-Side Focus:** House on the Clouds wale form ka structure hai, par uska design ekdum naya aur colorful hai.
+

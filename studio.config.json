@@ -1,0 +1,32 @@
+{
+  "name": "wargo-studios",
+  "version": "1.0.0",
+  "description": "Editorial Photography Studio & Client Showcase Platform",
+  "services": {
+    "web": {
+      "path": "artifacts/wargo-studios",
+      "port": 5173,
+      "devCommand": "pnpm --filter @workspace/wargo-studios run dev",
+      "buildCommand": "pnpm --filter @workspace/wargo-studios run build",
+      "previewCommand": "pnpm --filter @workspace/wargo-studios run serve"
+    },
+    "api": {
+      "path": "artifacts/api-server",
+      "port": 8080,
+      "devCommand": "pnpm --filter @workspace/api-server run dev",
+      "buildCommand": "pnpm --filter @workspace/api-server run build",
+      "startCommand": "pnpm --filter @workspace/api-server run start"
+    },
+    "sandbox": {
+      "path": "artifacts/mockup-sandbox",
+      "port": 8081,
+      "devCommand": "pnpm --filter @workspace/mockup-sandbox run dev"
+    }
+  },
+  "environment": {
+    "PORT": "5173",
+    "API_PORT": "8080",
+    "WARGO_ADMIN_PASSWORD": "vibrantstudio2026",
+    "NODE_ENV": "development"
+  }
+}

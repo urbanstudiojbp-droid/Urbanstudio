@@ -1,0 +1,51 @@
+1. Colour Palette (Premium + Fun)
+
+Primary Accent: Coral Pink (#FF4D6D) — Buttons aur highlights ke liye
+Secondary Accent: Teal (#00C2A8) — Links aur tags ke liye
+Warm Accent: Mustard Yellow (#FFD166) — Stats ya small badges ke liye
+Background: Off-white (#FAFAFA) ya halka cream (#FFF8F0)
+Text: Dark Charcoal (#1A1A1A)
+2. Kahan Kya Colour Daalo (Screenshot ke hisaab se)
+
+"Humanity." (Italic Text): Ise Coral Pink ya Teal me kar do. Yeh sabse pehla colour pop hoga.
+"EXPLORE THE WORK" Button: Isko black se hata ke Gradient de do: linear-gradient(135deg, #FF4D6D, #FFD166). Text white rakho.
+"BOOK A CONSULTATION" Link: Iske underline ko Teal colour do.
+Background: Pure white ki jagah halka cream #FFF8F0 ya #FAFAFA karo.
+Stats (12+, 450+, 98.4%, 14): In numbers ko bold Purple (#7B2CBF) ya Coral Pink karo.
+Image Frame: Us black & white photo ke border ko thoda sa Teal ya Coral colour do (1px border).
+Hover Effect (Magic Trick): Us B&W photo pe hover lagao. Jab mouse jaye, photo colourful ho jaye aur halka sa scale up ho jaye.
+3. CSS / Tailwind Code (Copy-Paste in Replit)
+
+Agar tum Tailwind use kar rahe ho, toh yeh classes change karo:
+
+html
+<!-- "Humanity." Text -->
+<span class="text-[#FF4D6D] italic font-serif">Humanity.</span>
+
+<!-- Explore Button -->
+<button class="bg-gradient-to-r from-[#FF4D6D] to-[#FFD166] text-white px-6 py-3 rounded-full hover:scale-105 transition-all duration-300">
+  EXPLORE THE WORK ↗
+</button>
+
+<!-- Stats Numbers -->
+<div class="text-[#7B2CBF] text-4xl font-bold">12+</div>
+<div class="text-[#00C2A8] text-4xl font-bold">450+</div>
+
+<!-- Image Hover Effect (B&W to Colour) -->
+<div class="group overflow-hidden rounded-lg">
+  <img src="your-image.jpg" class="grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500 ease-in-out" />
+</div>
+4. Photos ko Colourful karne ke liye Prompts
+
+Image Prompt (jo tumhari website pe hai - B&W to Colour):
+
+"A joyful Black woman laughing with hands on her face, studio portrait, vibrant colourful lighting, warm skin tones, teal and coral background lights, professional photography, 8k, cinematic lighting."
+Website Background/Blobs ke liye:
+
+"Abstract soft colourful gradient blobs, coral pink, teal, yellow, purple, on off-white background, minimal, modern, web design asset, high resolution."
+Gallery Photos ke liye:
+
+"Colourful editorial photoshoot, Indian model in vibrant yellow outfit, teal background, studio lighting, playful, high fashion, 4k."
+Pro Tip: Replit pe pehle tailwind.config.js me apne colours add karo, phir bg-coral aur text-teal jaisi classes use kar sakte ho.
+
+Agar tum chahte ho ki main pura updated code likh do (React/HTML), toh batao, main pura structure colour ke sath de dunga!

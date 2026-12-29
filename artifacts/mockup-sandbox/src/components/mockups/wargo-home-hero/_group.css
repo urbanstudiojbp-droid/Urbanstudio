@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
+
+:root {
+  --background: 42 25% 97%;
+  --foreground: 0 0% 8%;
+  --border: 0 0% 84%;
+  --input: 0 0% 80%;
+  --ring: 0 0% 18%;
+  --card: 40 20% 95%;
+  --card-foreground: 0 0% 8%;
+  --primary: 0 0% 9%;
+  --primary-foreground: 42 25% 97%;
+  --secondary: 40 11% 90%;
+  --muted: 40 11% 91%;
+  --muted-foreground: 0 0% 39%;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Playfair Display', Georgia, serif;
+  --app-font-mono: 'DM Mono', monospace;
+}
+
+.dark {
+  --background: 0 0% 8%;
+  --foreground: 42 25% 97%;
+  --border: 0 0% 25%;
+  --ring: 0 0% 80%;
+  --card: 0 0% 12%;
+  --card-foreground: 42 25% 97%;
+  --primary: 42 25% 97%;
+  --primary-foreground: 0 0% 9%;
+  --secondary: 0 0% 20%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 68%;
+}
+
+.wargo-hero-preview,
+.wargo-hero-preview * {
+  box-sizing: border-box;
+}
+
+.wargo-hero-preview {
+  min-height: 100vh;
+  background: #f7f6f2;
+  color: #141414;
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wargo-hero-preview .page-shell {
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 5.1vw;
+}
+
+.wargo-hero-preview .hero {
+  min-height: 670px;
+  display: grid;
+  grid-template-columns: 0.83fr 1.17fr;
+  align-items: center;
+  gap: 6.5vw;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.wargo-hero-preview .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #666;
+  font: 10px var(--app-font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wargo-hero-preview .eyebrow::before {
+  width: 25px;
+  height: 1px;
+  background: #777;
+  content: "";
+}
+
+.wargo-hero-preview .hero h1 {
+  margin: 27px 0 22px;
+  font-size: clamp(54px, 7.3vw, 112px);
+  font-weight: 600;
+  line-height: 0.89;
+  letter-spacing: -0.085em;
+}
+
+.wargo-hero-preview .hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.wargo-hero-preview .serif-italic {
+  font-family: var(--app-font-serif);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.wargo-hero-preview .hero h1 .serif-italic {
+  font-size: 0.82em;
+  letter-spacing: -0.075em;
+}
+
+.wargo-hero-preview .hero-copy {
+  max-width: 390px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.wargo-hero-preview .hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.wargo-hero-preview .button-dark {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 20px;
+  border: 1px solid #151515;
+  background: #151515;
+  color: #f7f6f2;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wargo-hero-preview .button-dark:hover {
+  background: transparent;
+  color: #151515;
+}
+
+.wargo-hero-preview .text-link {
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 1px solid #777;
+  background: none;
+  color: #161616;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.wargo-hero-preview .hero-visual {
+  position: relative;
+  padding: 13px;
+  border: 1px solid rgba(20, 20, 20, 0.25);
+}
+
+.wargo-hero-preview .hero-photo {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center 39%;
+  filter: grayscale(100%);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wargo-hero-preview .hero-visual:hover .hero-photo {
+  transform: scale(1.025);
+}
+
+.wargo-hero-preview .viewfinder {
+  position: absolute;
+  inset: 29px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.wargo-hero-preview .viewfinder::before,
+.wargo-hero-preview .viewfinder::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: rgba(255, 255, 255, 0.56);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.wargo-hero-preview .viewfinder::before {
+  width: 27px;
+  height: 1px;
+}
+
+.wargo-hero-preview .viewfinder::after {
+  width: 1px;
+  height: 27px;
+}
+
+.wargo-hero-preview .finder-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 255, 255, 0.9);
+  border-style: solid;
+}
+
+.wargo-hero-preview .finder-corner.a {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.wargo-hero-preview .finder-corner.b {
+  top: -1px;
+  right: -1px;
+  border-width: 1px 1px 0 0;
+}
+
+.wargo-hero-preview .finder-corner.c {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 1px 1px;
+}
+
+.wargo-hero-preview .finder-corner.d {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.wargo-hero-preview .live-tag,
+.wargo-hero-preview .exif-tag {
+  position: absolute;
+  color: white;
+  font: 9px var(--app-font-mono);
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 6px #333;
+}
+
+.wargo-hero-preview .live-tag {
+  top: 31px;
+  left: 32px;
+}
+
+.wargo-hero-preview .live-tag::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #e8e6dc;
+  content: "";
+  animation: wargo-pulse 2s infinite;
+}
+
+.wargo-hero-preview .exif-tag {
+  bottom: 30px;
+  left: 32px;
+}
+
+.wargo-hero-preview .hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 1px 2px;
+  color: #626262;
+  font: 9px var(--app-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wargo-hero-preview .stats-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 26px 0;
+  border-top: 1px solid #d8d6d0;
+  border-bottom: 1px solid #d8d6d0;
+}
+
+.wargo-hero-preview .stat {
+  padding-left: 22px;
+  border-left: 1px solid #d8d6d0;
+}
+
+.wargo-hero-preview .stat:first-child {
+  padding-left: 0;
+  border: 0;
+}
+
+.wargo-hero-preview .stat strong {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.wargo-hero-preview .stat span {
+  display: block;
+  margin-top: 5px;
+  color: #6a6a6a;
+  font: 9px var(--app-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@keyframes wargo-pulse {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 1100px) {
+  .wargo-hero-preview .hero {
+    gap: 4vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .wargo-hero-preview .page-shell {
+    padding: 0 22px;
+  }
+  .wargo-hero-preview .hero {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding-top: 61px;
+  }
+  .wargo-hero-preview .hero h1 {
+    font-size: clamp(57px, 14vw, 88px);
+  }
+  .wargo-hero-preview .hero-photo {
+    height: 390px;
+  }
+  .wargo-hero-preview .hero-visual {
+    margin: 0 3px;
+  }
+  .wargo-hero-preview .stats-band {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .wargo-hero-preview .stat:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .wargo-hero-preview .hero-ctas {
+    gap: 14px;
+  }
+  .wargo-hero-preview .button-dark {
+    padding: 13px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wargo-hero-preview *,
+  .wargo-hero-preview *::before,
+  .wargo-hero-preview *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

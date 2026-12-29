@@ -1,0 +1,87 @@
+Haan bhai, simple funda: **black & white ko base rakho, colour ko pop banao**. Poori website rainbow mat karo, warna cheap lagegi. 60% white/off-white, 30% dark text, 10% bright colours.
+
+## 1. Colour Palette (Photo Studio ke liye fun + premium)
+- Coral Pink: `#FF4D6D`
+- Teal: `#00C2A8`
+- Sunshine Yellow: `#FFD166`
+- Purple: `#7B2CBF`
+- Background: `#FFF8F0`
+- Text: `#1A1A1A`
+
+Buttons pe gradient: `linear-gradient(135deg, #FF4D6D, #FFD166)`
+
+## 2. Website me kya-kya colour karo
+- Header/logo me colourful accent
+- Hero section me gradient background + colourful blobs
+- Buttons: pink/teal/yellow gradient, rounded pill shape
+- Gallery cards: hover pe colour border + lift animation
+- Services/Pricing cards: different pastel backgrounds
+- Testimonials: colourful cards
+- Footer: dark ya deep purple, colourful social icons
+- Fonts: Poppins, Baloo 2, Quicksand — playful but clean
+
+CSS sample:
+```css
+:root{
+  --pink:#FF4D6D;
+  --teal:#00C2A8;
+  --yellow:#FFD166;
+  --purple:#7B2CBF;
+  --bg:#FFF8F0;
+}
+body{background:var(--bg);color:#1A1A1A;}
+.btn{
+  background:linear-gradient(135deg,var(--pink),var(--yellow));
+  color:#fff;border-radius:999px;padding:12px 24px;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(255,77,109,.2);
+}
+```
+
+## 3. Photos colourful karne ke liye
+Lightroom me:
+- Temp +5, Vibrance +25, Saturation +5
+- Highlights -20, Shadows +20
+- HSL: Orange (skin) +8, Aqua +15, Green +10, Purple/Magenta +10
+- LUTs: Vibrant, Teal & Orange
+- Skin tone natural rakho, zyada orange mat karo
+
+Old B&W photos:
+- Photoshop > Neural Filters > Colorize
+- MyHeritage In Color
+- Colorize.cc / VanceAI / Remini
+
+## 4. AI Prompts (copy-paste)
+
+**Website builder prompt:**
+> Create a colourful, playful, modern website for a photo studio named [STUDIO NAME]. Use coral pink, teal, yellow and purple gradients. Rounded cards, polaroid gallery, hover animations, confetti accents. Sections: Hero, Portfolio, Services, Pricing, Testimonials, Contact. Bright but readable, mobile responsive.
+
+**Hero banner image:**
+> Ultra-realistic colourful photo studio website hero banner, happy Indian couple in vibrant outfits, camera, ring light, confetti, coral pink, teal, yellow, purple colour palette, playful, energetic, clean space for text on left, wide 16:9, high detail, commercial photography
+
+**Gallery photo:**
+> Colourful candid photoshoot in a modern studio, friends laughing, balloons, neon signs, pink and teal lighting, confetti, vibrant, editorial photography, 4k
+
+**Wedding photo:**
+> Vibrant Indian wedding photoshoot, bride in red lehenga, groom in cream sherwani, floral decor, golden hour, colourful, cinematic, joyful
+
+**Kids photo:**
+> Colourful kids birthday photoshoot, pastel rainbow balloons, cake smash, joyful, bright studio setup, soft light, vibrant colours, professional photography
+
+**Website background:**
+> Abstract colourful gradient background for photo studio website, soft blobs, coral, teal, yellow, purple, grain texture, modern, minimal, no text
+
+**Logo prompt:**
+> Playful photo studio logo, camera aperture with rainbow gradient, modern minimal vector, transparent background, brand identity
+
+**Social media post:**
+> Instagram post for photo studio, colourful bold design, camera, confetti, “Book Now” space, coral teal yellow, playful, modern
+
+**B&W photo colorize prompt:**
+> Colorize this old black and white photo naturally: realistic skin tones, accurate clothing colours, warm daylight, preserve original details, no artificial look, high resolution
+
+Midjourney me last me `--ar 16:9 --v 6` laga dena. DALL-E me direct daal do.
+
+Agar tum batao website kis platform pe hai — WordPress, Shopify, Wix, Framer ya custom HTML — to main exact colour + prompt uske hisaab se de dunga.
